@@ -117,7 +117,7 @@ details[open] summary::before{ content:'▾ '; }
 
   <div>
     <h1>Soniox 실시간 번역 테스트</h1>
-    <div class="sub">stt-rt-v5 · 전사와 번역이 한 스트림으로 온다</div>
+    <div class="sub">stt-rt-v6 · 전사와 번역이 한 스트림으로 온다</div>
   </div>
 
   <div class="warn" id="httpWarn" style="display:none;">
@@ -312,7 +312,7 @@ function start() {
   client = new SonioxClient({ apiKey, keepAlive: true });
 
   client.start({
-    model: 'stt-rt-v5',
+    model: 'stt-rt-v6',
     languageHints: [a, b],
     translation: { type: 'two_way', language_a: a, language_b: b },
     enableSpeakerDiarization: on('swDiar'),

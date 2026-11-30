@@ -7533,7 +7533,7 @@ $('dictateBtn').onclick = function() {
 // 마이크는 켜 두고, 조용하면 연결만 끊는다 — 요금은 연결 시간으로 매겨지기 때문이다.
 const RT_QUIET_MS = 30000;      // 이만큼 조용하면 연결을 닫는다. 자주 끊으면 문맥과 화자 번호가 초기화된다
 const RT_WAKE = 0.045;          // 이 세기를 넘으면 말이 시작된 걸로 본다
-const RT_MODEL = 'stt-rt-v5';
+const RT_MODEL = 'stt-rt-v6';
 let _SonioxClient = null;
 
 const rt = {
