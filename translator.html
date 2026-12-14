@@ -2145,6 +2145,141 @@ button, input, textarea, a{ font-family:inherit; }
   *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
 
+
+/* 28 · 언어 바를 한 줄로: 원래 언어 ⇄ 바꿀 언어 (2026-12 시안) */
+.lang-bar{ padding:2px 16px 4px; }
+.lang-pill-track{
+  height:52px; padding:0 6px !important; gap:4px; align-items:center;
+  background:var(--bg) !important; border:none !important; border-radius:26px !important;
+  box-shadow:0 1px 2px rgba(0,0,0,.04) !important;
+}
+.lang-pill-slider{ display:none !important; }
+.lang-pill-track > #btnKO{ order:1; }
+.lang-pill-track > #swapBtn{ order:2; }
+.lang-pill-track > .lang-tgt-wrap{ order:3; }
+.lang-pill-track.rev > #btnKO{ order:3; }
+.lang-pill-track.rev > .lang-tgt-wrap{ order:1; }
+.lang-pill-track .lang-btn{
+  height:40px; padding:0; border-radius:20px;
+  font-size:16px; font-weight:700; color:var(--text) !important;
+}
+.lang-pill-track .lang-btn:hover{ background:var(--fill); }
+.lang-pill-track #swapBtn{
+  flex:none; width:40px; height:40px; border-radius:20px;
+  background:var(--accent-bg); color:var(--accent);
+}
+.lang-pill-track #swapBtn:hover{ background:var(--accent-bg); }
+
+/* 29 · 결과 카드: 색 버튼 대신 흑백 아이콘 한 줄 */
+.result-footer.act-row{
+  justify-content:flex-start; gap:2px; padding:6px 8px 10px;
+  border-top:none;
+}
+.act-row .act-ib{
+  width:40px !important; height:40px !important; padding:0 !important;
+  border-radius:20px !important; border:none !important;
+  background:none !important; color:var(--text2) !important;
+  display:flex; align-items:center; justify-content:center; flex:none;
+}
+.act-row .act-ib:hover{ background:var(--fill) !important; }
+.act-row .act-ib svg{ display:block; width:20px; height:20px; }
+.act-row .act-ib.flash{ color:var(--accent) !important; width:auto !important; padding:0 10px !important; gap:4px; }
+.act-row .act-ib .pop{ font-size:13px; font-weight:600; }
+.act-row .act-ib.on{ color:var(--accent) !important; background:var(--accent-bg) !important; }
+.act-gap{ flex:1; }
+.act-row .copy-both-btn{
+  height:32px; padding:0 12px; border-radius:16px; border:none;
+  background:var(--fill); color:var(--text); font-size:13px; font-weight:600;
+}
+#reReadBtn{ display:none !important; }
+#reReadBtn.show{ display:flex !important; }
+.bt-toggle{ display:none !important; }
+.more-wrap{ position:relative; }
+.more-menu{
+  position:absolute; right:0; bottom:calc(100% + 6px); z-index:60;
+  min-width:180px; padding:6px; border-radius:14px; background:var(--bg);
+  box-shadow:0 0 0 .5px var(--border), 0 10px 30px rgba(0,0,0,.18);
+  display:none; flex-direction:column;
+}
+.more-menu.open{ display:flex; }
+.more-item{
+  display:flex; align-items:center; gap:10px; height:44px; padding:0 12px;
+  border-radius:10px; color:var(--text) !important; text-decoration:none;
+  font-size:15px; background:none !important; border:none !important;
+  width:auto !important;
+}
+.more-item:hover{ background:var(--fill) !important; }
+.more-item svg{ width:18px; height:18px; flex:none; color:var(--text2); }
+/* 코멘트는 조용한 회색 상자로 */
+.comment-box{ background:var(--fill); color:var(--text); }
+.comment-label{ color:var(--text2); }
+
+/* 30 · 입력창을 아래에 띄운다 (챗GPT식) */
+.composer{
+  position:fixed; z-index:30;
+  left:max(12px, calc(50% - 228px)); right:max(12px, calc(50% - 228px));
+  bottom:calc(var(--safe-bottom) + 10px);
+  border-radius:26px !important; overflow:hidden;
+  max-height:min(62vh, 560px); overflow-y:auto;
+  box-shadow:0 0 0 .5px var(--border), 0 6px 20px rgba(0,0,0,.10), 0 18px 40px rgba(0,0,0,.08);
+  will-change:transform;
+}
+@media (prefers-color-scheme: dark){
+  .composer{ box-shadow:0 0 0 .5px var(--border2), 0 6px 20px rgba(0,0,0,.5); }
+}
+.main{ padding-bottom:calc(var(--composer-h, 140px) + var(--safe-bottom) + 28px) !important; }
+.composer .input-ta{
+  min-height:52px; max-height:30vh; overflow-y:auto;
+  padding:14px 18px 6px; font-size:17px;
+}
+.composer .ta-backdrop{ overflow:hidden; }
+.composer .card-footer{
+  flex-wrap:nowrap; border-top:none; padding:0 8px 8px; row-gap:0;
+}
+.composer .card-footer > div:first-child{ flex:1 1 auto; height:40px !important; min-width:0; }
+.composer .key-slot, .composer .card-footer > div:last-child{ flex:0 0 auto !important; }
+.composer .char-count{ display:none; }
+.composer .char-count.near{ display:inline; }
+.composer #keyRow{ gap:6px !important; }
+.composer .translate-btn{
+  flex:none; width:40px; height:40px; padding:0; border-radius:20px;
+  gap:0; justify-content:center;
+}
+.composer #translateLabel{
+  position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;
+}
+.composer .translate-btn .ticon{ opacity:1; width:auto; }
+.composer .grammar-btn{ height:36px; border-radius:18px; }
+.composer #imgPreviewWrap{ margin:10px 10px 0 !important; }
+
+/* 31 · 히스토리: 검색 · 필터 · 고정 · 날짜 묶음 */
+.hist-tools{ padding:4px 16px 8px; display:flex; flex-direction:column; gap:10px; }
+.hist-search{
+  height:44px; border-radius:22px; background:var(--fill);
+  display:flex; align-items:center; gap:8px; padding:0 14px; color:var(--text2);
+}
+.hist-search svg{ flex:none; }
+.hist-search input{
+  flex:1; min-width:0; border:none; outline:none; background:transparent;
+  font:inherit; font-size:16px; color:var(--text);
+}
+.hist-search input::-webkit-search-cancel-button{ opacity:.5; }
+.hist-chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+.hist-chips::-webkit-scrollbar{ display:none; }
+.hist-chip{
+  flex:none; height:32px; padding:0 12px; border-radius:16px; border:none;
+  background:var(--fill); color:var(--text); font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+}
+.hist-chip.on{ background:var(--text); color:var(--bg); }
+.hist-group-label{ font-size:13px; font-weight:700; color:var(--text2); padding:14px 18px 4px; }
+.history-item{ display:flex; align-items:flex-start; gap:8px; }
+.hi-main{ flex:1; min-width:0; }
+.hi-pin{
+  flex:none; width:36px; height:36px; margin:-4px -8px 0 0; border:none; border-radius:18px;
+  background:none; color:var(--text3); display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.hi-pin.on{ color:var(--accent); }
+.hi-pin:hover{ background:var(--fill); }
 </style>
 </head>
 <body>
@@ -2177,7 +2312,8 @@ button, input, textarea, a{ font-family:inherit; }
     <div class="lang-pill-track">
       <div class="lang-pill-slider" id="pillSlider"></div>
       <button class="lang-btn active" id="btnKO">한국어</button>
-      <div style="position:relative;flex:1;">
+      <button class="swap-btn" id="swapBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 4 7l3 3M4 7h13M17 20l3-3-3-3M20 17H7"/></svg></button>
+      <div class="lang-tgt-wrap" style="position:relative;flex:1;">
         <button class="lang-btn" id="btnTgt" style="width:100%;display:flex;align-items:center;justify-content:center;gap:5px;">
           <span id="tgtLabel">日本語</span>
           <span style="opacity:.35;display:flex;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -2190,13 +2326,12 @@ button, input, textarea, a{ font-family:inherit; }
         </div>
       </div>
     </div>
-    <button class="swap-btn" id="swapBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 4 7l3 3M4 7h13M17 20l3-3-3-3M20 17H7"/></svg></button>
   </div>
 
   <div class="main">
 
-    <!-- 입력 -->
-    <div class="card">
+    <!-- 입력 (아래에 떠 있는 입력창) -->
+    <div class="card composer" id="composerCard">
       <div id="imgPreviewWrap" style="display:none;position:relative;margin-bottom:6px;">
           <img id="imgPreview" style="width:100%;max-height:180px;object-fit:contain;border-radius:8px;border:0.5px solid var(--border2);">
           <button id="imgRemoveBtn" style="position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,0.5);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></svg></button>
@@ -2309,18 +2444,24 @@ button, input, textarea, a{ font-family:inherit; }
         <div class="loading-dots" style="display:flex;gap:4px;"><div class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:bounce 1.2s ease-in-out infinite;"></div><div class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:bounce 1.2s ease-in-out infinite;animation-delay:0.2s;"></div><div class="dot" style="width:5px;height:5px;border-radius:50%;background:var(--accent);animation:bounce 1.2s ease-in-out infinite;animation-delay:0.4s;"></div></div>
       </div>
       <div class="back-translation" id="backTranslation"><div id="backTranslationText"></div><div class="bt-warn" id="btWarn"></div></div>
-      <div class="result-footer">
-        <button class="copy-btn" id="ttsBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.8 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.8L11 18.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
-        <a href="line://"  class="settings-btn" id="lineBtn" title="LINE" style="text-decoration:none;background:#06C755;border-color:#06C755;color:white;">
+      <div class="result-footer act-row">
+        <button class="copy-btn act-ib" id="copyBtn" aria-label="번역 복사" title="복사"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.4"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <button class="copy-btn act-ib" id="ttsBtn" aria-label="읽어주기" title="읽어주기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.8 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.8L11 18.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
+        <button class="copy-btn act-ib" id="shareBtn" aria-label="공유" title="공유"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+        <button class="copy-btn act-ib" id="reReadBtn" aria-label="한국어로 다시 읽기" title="한국어로 다시 읽기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button>
+        <span class="act-gap"></span>
+        <button class="copy-both-btn" id="copyBothBtn">원문+번역 복사</button>
+        <div class="more-wrap">
+          <button class="copy-btn act-ib" id="moreBtn" aria-label="더 보기" aria-haspopup="true" title="더 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="19" cy="12" r="1.1"/></svg></button>
+          <div class="more-menu" id="moreMenu" role="menu">
+            <a href="line://"  class="more-item" id="lineBtn" role="menuitem">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
           <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-        </svg>
-      </a>
-      <a href="twitter://" class="settings-btn" id="twitterBtn" title="Twitter" style="text-decoration:none;background:#1DA1F2;border-color:#1DA1F2;color:white;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.7 3.5h3.3l-7.2 8.24L22.3 20.5h-6.63l-5.2-6.8-5.94 6.8H1.23l7.7-8.8L1.7 3.5h6.8l4.7 6.22 4.5-6.22Zm-1.16 15h1.83L7.55 5.4H5.58l10.96 13.1Z"/></svg>
-      </a>
-        <button class="copy-both-btn" id="copyBothBtn">원문+번역</button>
-        <button class="copy-btn" id="copyBtn">복사</button>
+        </svg><span>LINE 열기</span></a>
+            <a href="twitter://" class="more-item" id="twitterBtn" role="menuitem">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.7 3.5h3.3l-7.2 8.24L22.3 20.5h-6.63l-5.2-6.8-5.94 6.8H1.23l7.7-8.8L1.7 3.5h6.8l4.7 6.22 4.5-6.22Zm-1.16 15h1.83L7.55 5.4H5.58l10.96 13.1Z"/></svg><span>X(트위터) 열기</span></a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2408,6 +2549,15 @@ button, input, textarea, a{ font-family:inherit; }
     <div class="history-header">
       <span class="history-title">번역 히스토리</span>
       <button class="history-clear-btn" id="historyClearBtn">전체 삭제</button>
+    </div>
+    <div class="hist-tools">
+      <label class="hist-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="histSearch" placeholder="원문이나 번역으로 찾기" aria-label="번역 기록 검색" autocomplete="off"></label>
+      <div class="hist-chips" id="histChips">
+        <button type="button" class="hist-chip on" data-f="all">전체</button>
+        <button type="button" class="hist-chip" data-f="from-ko">한국어에서</button>
+        <button type="button" class="hist-chip" data-f="to-ko">한국어로</button>
+        <button type="button" class="hist-chip" data-f="pin">고정</button>
+      </div>
     </div>
     <div class="history-list" id="historyList">
       <div class="history-empty">아직 번역 기록이 없어요</div>
@@ -3076,6 +3226,9 @@ function updateLangUI() {
     setTimeout(() => slider.classList.remove('glinting'), 500);
   }
   $('tgtLabel').textContent = cfg.label;
+  // 원래 언어를 왼쪽에 둔다 (일본어→한국어면 순서를 뒤집는다)
+  const track = document.querySelector('.lang-pill-track');
+  if (track) track.classList.toggle('rev', !koActive);
   // 드롭다운 active 표시
   document.querySelectorAll('.lang-opt').forEach(o => {
     o.classList.toggle('active', o.dataset.lang === state.tgtLang);
@@ -5978,39 +6131,95 @@ function saveHistory(src, tgt, srcLang, tgtLang) {
       srcName, tgtName, ts: Date.now()
     });
     // 공부 출제 참고·용어집 제안도 여기서 뽑는다. 30개는 금방 돈다.
-    if (list.length > 200) list.splice(200);
+    if (list.length > 200) {
+      // 고정한 건 오래돼도 남긴다
+      const keep = list.slice(0, 200), pinned = list.slice(200).filter(h => h.pin);
+      list.length = 0; list.push(...keep, ...pinned);
+    }
     localStorage.setItem('trans_history', JSON.stringify(list));
   } catch(e) {
     console.error('saveHistory error:', e);
   }
 }
 
+// 히스토리: 검색 · 방향 필터 · 고정 · 날짜 묶음 (고정 / 오늘 / 어제 / 이번 주 / 그 전)
+const histView = { q: '', f: 'all' };
+const PIN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 4 4H6l4-4-1-6zM12 14v6"/></svg>';
+function histDayLabel(ts) {
+  const d = new Date(ts), now = new Date();
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(now) - day(d)) / 86400000);
+  if (diff <= 0) return '오늘';
+  if (diff === 1) return '어제';
+  if (diff < 7) return '이번 주';
+  if (d.getFullYear() === now.getFullYear()) return (d.getMonth() + 1) + '월';
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
+}
 function renderHistory() {
   const raw = localStorage.getItem('trans_history');
   const list = JSON.parse(raw || '[]');
   const el = $('historyList');
+  const tools = document.querySelector('#historyOverlay .hist-tools');
+  if (tools) tools.style.display = list.length ? '' : 'none';
   if (!list.length) {
     el.innerHTML = '<div class="history-empty">아직 번역 기록이 없어요</div>';
     return;
   }
-  el.innerHTML = list.map((h, i) => {
-    const d = new Date(h.ts);
-    const time = d.toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' }) + ' ' +
-                 d.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
-    return `<div class="history-item" data-idx="${i}">
-      <div class="hi-meta">
-        <span class="hi-lang-tag">${h.srcName} → ${h.tgtName}</span>
-        <span>${time}</span>
-      </div>
-      <div class="hi-src">${h.src.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
-      <div class="hi-tgt">${h.tgt.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
-    </div>`;
-  }).join('');
+  const esc = t => String(t || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const q = histView.q.trim().toLowerCase();
+  const rows = list.map((h, i) => ({ h, i })).filter(({ h }) => {
+    if (histView.f === 'pin' && !h.pin) return false;
+    if (histView.f === 'from-ko' && h.srcName !== '한국어') return false;
+    if (histView.f === 'to-ko' && h.tgtName !== '한국어') return false;
+    if (q && !((h.src || '').toLowerCase().includes(q) || (h.tgt || '').toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (!rows.length) {
+    el.innerHTML = '<div class="history-empty">' + (q ? '찾는 번역이 없어요' : histView.f === 'pin' ? '고정한 번역이 없어요. 핀을 누르면 위에 남아요' : '여기 맞는 기록이 없어요') + '</div>';
+    return;
+  }
+  const groups = [];
+  const add = (label, r) => {
+    let g = groups.find(x => x.label === label);
+    if (!g) groups.push(g = { label, items: [] });
+    g.items.push(r);
+  };
+  rows.forEach(r => add(r.h.pin && histView.f !== 'pin' ? '고정' : histDayLabel(r.h.ts), r));
+  groups.sort((a, b) => (b.label === '고정') - (a.label === '고정'));
+  el.innerHTML = groups.map(g => '<div class="hist-group"><div class="hist-group-label">' + g.label + '</div>' +
+    g.items.map(({ h, i }) => {
+      const d = new Date(h.ts);
+      const time = g.label === '오늘' || g.label === '어제'
+        ? d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' })
+        : d.toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' });
+      return `<div class="history-item${h.pin ? ' pinned' : ''}" data-idx="${i}">
+        <div class="hi-main">
+          <div class="hi-meta">
+            <span class="hi-lang-tag">${esc(h.srcName)} → ${esc(h.tgtName)}</span>
+            <span>${time}</span>
+          </div>
+          <div class="hi-src">${esc(h.src)}</div>
+          <div class="hi-tgt">${esc(h.tgt)}</div>
+        </div>
+        <button type="button" class="hi-pin${h.pin ? ' on' : ''}" aria-label="${h.pin ? '고정 풀기' : '고정하기'}" aria-pressed="${h.pin ? 'true' : 'false'}">${PIN_SVG}</button>
+      </div>`;
+    }).join('') + '</div>').join('');
   el.querySelectorAll('.history-item').forEach(item => {
     item.onclick = () => {
       const h = list[+item.dataset.idx];
       setInputText(h.src);
       closeOverlay($('historyOverlay'), 250);
+    };
+    item.querySelector('.hi-pin').onclick = (e) => {
+      e.stopPropagation();
+      const all = JSON.parse(localStorage.getItem('trans_history') || '[]');
+      const it = all[+item.dataset.idx];
+      if (!it) return;
+      it.pin = !it.pin;
+      if (!it.pin) delete it.pin;
+      localStorage.setItem('trans_history', JSON.stringify(all));
+      if (typeof haptic === 'function') haptic();
+      renderHistory();
     };
   });
 }
@@ -8360,6 +8569,95 @@ fromShare();
 // 앱이 이미 열려 있는데 단축어가 같은 주소에 해시만 바꿔 열면 페이지가 새로 로드되지 않는다.
 // 그때는 hashchange 로 들어온다.
 window.addEventListener('hashchange', fromShare);
+
+// ══════════════ 2026-12 시안: 아이콘 줄 · 아래 입력창 · 히스토리 검색 ══════════════
+(function () {
+  // 공유: 시트가 있으면 시트로(LINE·X 다 여기서), 없으면 복사
+  $('shareBtn').onclick = async function () {
+    if (!state.result) return;
+    const text = cleanForCopy(state.result);
+    if (navigator.share) {
+      try { await navigator.share({ text }); } catch (e) { /* 닫으면 그만 */ }
+      return;
+    }
+    const btn = this;
+    navigator.clipboard.writeText(text).then(() => {
+      flashButton(btn, ICN.check + '<span class="pop">복사됨</span>');
+      haptic();
+    }).catch(() => nudgeButton(btn));
+  };
+
+  // 한국어로 다시 읽기: 아이콘이 원래 토글 줄을 대신 누른다
+  const bt = $('btToggle'), re = $('reReadBtn');
+  const syncRe = () => {
+    re.classList.toggle('show', bt.classList.contains('visible'));
+    re.classList.toggle('on', $('backTranslation').style.display === 'block');
+  };
+  re.onclick = () => { bt.click(); setTimeout(syncRe, 30); };
+  new MutationObserver(syncRe).observe(bt, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(syncRe).observe($('backTranslation'), { attributes: true, attributeFilter: ['style'] });
+  syncRe();
+
+  // 더 보기 메뉴 (LINE · X 열기)
+  const more = $('moreMenu');
+  $('moreBtn').onclick = (e) => { e.stopPropagation(); more.classList.toggle('open'); };
+  more.addEventListener('click', () => more.classList.remove('open'));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.more-wrap')) more.classList.remove('open'); });
+
+  // 아래 입력창: 높이만큼 본문 아래를 비우고, 키보드가 올라오면 같이 올라간다
+  const comp = $('composerCard'), ta = $('inputText'), bd = $('inputBackdrop');
+  const root = document.documentElement;
+  const setH = () => root.style.setProperty('--composer-h', comp.offsetHeight + 'px');
+  if (window.ResizeObserver) new ResizeObserver(setH).observe(comp);
+  setH();
+
+  // 입력칸은 30%까지만 늘고 그다음은 안에서 스크롤 (아래에 붙어 있으니 페이지가 대신 늘 수 없다)
+  window.removeEventListener('resize', autoGrowInput);
+  autoGrowInput = function () {
+    ta.style.height = 'auto';
+    const max = Math.round((window.visualViewport ? window.visualViewport.height : window.innerHeight) * 0.3);
+    ta.style.height = Math.max(52, Math.min(max, ta.scrollHeight)) + 'px';
+  };
+  window.addEventListener('resize', autoGrowInput);
+  if (bd) ta.addEventListener('scroll', () => { bd.scrollTop = ta.scrollTop; }, { passive: true });
+  autoGrowInput();
+
+  // 글자 수는 거의 다 찼을 때만 보인다
+  const cc = $('charCount');
+  const syncCount = () => cc.classList.toggle('near', ta.value.length >= 1800);
+  ta.addEventListener('input', syncCount);
+  syncCount();
+
+  const lift = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    comp.style.transform = kb > 60 ? 'translateY(' + (-kb) + 'px)' : '';
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', lift);
+    window.visualViewport.addEventListener('scroll', lift);
+  }
+  ta.addEventListener('focus', () => setTimeout(lift, 50));
+  ta.addEventListener('blur', () => setTimeout(lift, 50));
+
+  // 히스토리 검색 · 필터
+  const hs = $('histSearch');
+  hs.addEventListener('input', () => { histView.q = hs.value; renderHistory(); });
+  document.querySelectorAll('#histChips .hist-chip').forEach(c => {
+    c.onclick = () => {
+      histView.f = c.dataset.f;
+      document.querySelectorAll('#histChips .hist-chip').forEach(x => x.classList.toggle('on', x === c));
+      renderHistory();
+    };
+  });
+  // 다시 열 때는 처음 상태로
+  $('historyBtn').addEventListener('click', () => {
+    hs.value = ''; histView.q = ''; histView.f = 'all';
+    document.querySelectorAll('#histChips .hist-chip').forEach(x => x.classList.toggle('on', x.dataset.f === 'all'));
+    renderHistory();
+  });
+})();
 </script>
 
 </body>
