@@ -2194,22 +2194,8 @@ button, input, textarea, a{ font-family:inherit; }
 #reReadBtn{ display:none !important; }
 #reReadBtn.show{ display:flex !important; }
 .bt-toggle{ display:none !important; }
-.more-wrap{ position:relative; }
-.more-menu{
-  position:absolute; right:0; bottom:calc(100% + 6px); z-index:60;
-  min-width:180px; padding:6px; border-radius:14px; background:var(--bg);
-  box-shadow:0 0 0 .5px var(--border), 0 10px 30px rgba(0,0,0,.18);
-  display:none; flex-direction:column;
-}
-.more-menu.open{ display:flex; }
-.more-item{
-  display:flex; align-items:center; gap:10px; height:44px; padding:0 12px;
-  border-radius:10px; color:var(--text) !important; text-decoration:none;
-  font-size:15px; background:none !important; border:none !important;
-  width:auto !important;
-}
-.more-item:hover{ background:var(--fill) !important; }
-.more-item svg{ width:18px; height:18px; flex:none; color:var(--text2); }
+.act-row .copy-both-btn + .copy-both-btn{ margin-left:6px; }
+.act-row .copy-both-btn.flash{ color:var(--accent); }
 /* 코멘트는 조용한 회색 상자로 */
 .comment-box{ background:var(--fill); color:var(--text); }
 .comment-label{ color:var(--text2); }
@@ -2445,23 +2431,12 @@ button, input, textarea, a{ font-family:inherit; }
       </div>
       <div class="back-translation" id="backTranslation"><div id="backTranslationText"></div><div class="bt-warn" id="btWarn"></div></div>
       <div class="result-footer act-row">
-        <button class="copy-btn act-ib" id="copyBtn" aria-label="번역 복사" title="복사"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.4"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
         <button class="copy-btn act-ib" id="ttsBtn" aria-label="읽어주기" title="읽어주기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.8 9H4a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.8L11 18.5Z"/><path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18.4 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
         <button class="copy-btn act-ib" id="shareBtn" aria-label="공유" title="공유"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
         <button class="copy-btn act-ib" id="reReadBtn" aria-label="한국어로 다시 읽기" title="한국어로 다시 읽기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button>
         <span class="act-gap"></span>
         <button class="copy-both-btn" id="copyBothBtn">원문+번역 복사</button>
-        <div class="more-wrap">
-          <button class="copy-btn act-ib" id="moreBtn" aria-label="더 보기" aria-haspopup="true" title="더 보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="19" cy="12" r="1.1"/></svg></button>
-          <div class="more-menu" id="moreMenu" role="menu">
-            <a href="line://"  class="more-item" id="lineBtn" role="menuitem">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-        </svg><span>LINE 열기</span></a>
-            <a href="twitter://" class="more-item" id="twitterBtn" role="menuitem">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.7 3.5h3.3l-7.2 8.24L22.3 20.5h-6.63l-5.2-6.8-5.94 6.8H1.23l7.7-8.8L1.7 3.5h6.8l4.7 6.22 4.5-6.22Zm-1.16 15h1.83L7.55 5.4H5.58l10.96 13.1Z"/></svg><span>X(트위터) 열기</span></a>
-          </div>
-        </div>
+        <button class="copy-both-btn" id="copyBtn" aria-label="번역만 복사">복사</button>
       </div>
     </div>
 
@@ -8597,12 +8572,6 @@ window.addEventListener('hashchange', fromShare);
   new MutationObserver(syncRe).observe(bt, { attributes: true, attributeFilter: ['class'] });
   new MutationObserver(syncRe).observe($('backTranslation'), { attributes: true, attributeFilter: ['style'] });
   syncRe();
-
-  // 더 보기 메뉴 (LINE · X 열기)
-  const more = $('moreMenu');
-  $('moreBtn').onclick = (e) => { e.stopPropagation(); more.classList.toggle('open'); };
-  more.addEventListener('click', () => more.classList.remove('open'));
-  document.addEventListener('click', (e) => { if (!e.target.closest('.more-wrap')) more.classList.remove('open'); });
 
   // 아래 입력창: 높이만큼 본문 아래를 비우고, 키보드가 올라오면 같이 올라간다
   const comp = $('composerCard'), ta = $('inputText'), bd = $('inputBackdrop');
