@@ -3378,6 +3378,14 @@ function thinkCfg(on, model) {
   if (/gemini-(1|2)\./.test(m)) return { thinkingConfig: { thinkingBudget: 0 } };
   return { thinkingConfig: { thinkingLevel: lowestThinkingLevel(m) } };
 }
+// 번역 본문에 쓸 모델. 3.8 Flash 는 생각을 끌 수 없어(minimal 없음) Thinking 을 꺼도
+// low 로 생각한 뒤에야 첫 글자가 나온다. 그래서 Thinking 이 꺼져 있고 모델이 기본값이면
+// 번역만 minimal 이 되는 3.6 Flash 로 돌린다. Thinking 을 켜거나 모델을 직접 바꿨으면 그대로 쓴다.
+const FAST_TRANSLATE_MODEL = 'gemini-3.6-flash';
+function translateModel() {
+  const m = getModel();
+  return (!thinkingOn() && m === DEFAULT_MODEL) ? FAST_TRANSLATE_MODEL : m;
+}
 
 function paintPriority() {
   const on = priorityOn();
@@ -4668,7 +4676,8 @@ async function translate() {
     const promptText = state.imgData && !text
       ? `이 이미지에 있는 텍스트를 ${state.srcLang !== 'ko' ? '한국어' : (LANG_CONFIG[state.tgtLang]?.label || '일본어')}로 번역해줘. 번역 결과 텍스트만 출력해.`
       : buildPrompt(text);
-    const genCfg = { temperature: 0.3, maxOutputTokens: 2048, ...thinkCfg(thinkingOn()) };
+    const tModel = translateModel();
+    const genCfg = { temperature: 0.3, maxOutputTokens: 2048, ...thinkCfg(thinkingOn(), tModel) };
     const reqBody = {
       contents: [{ parts: [
         ...(state.imgData ? [{ inline_data: { mime_type: state.imgMime, data: state.imgData } }] : []),
@@ -4687,7 +4696,7 @@ async function translate() {
       }
       $('resultText').textContent = splitComment(full).body.trimStart();
     };
-    let result = (await streamGemini(reqBody, draw, reqTimeout())).trim();
+    let result = (await streamGemini(reqBody, draw, reqTimeout(), tModel)).trim();
     if (!result) throw new Error('번역 결과를 받지 못했습니다.');
 
     // 본문만 다듬는다 — 읽는 법 꼬리 떼기, 전각 숫자·영문 반각, 용어집 강제. 코멘트는 그대로.
@@ -4721,7 +4730,7 @@ async function translate() {
           const retried = (await streamGemini({
             contents: [{ parts: [{ text: retryFixPrompt(promptText, strays, words, outName) }] }],
             generationConfig: genCfg
-          }, draw, reqTimeout())).trim();
+          }, draw, reqTimeout(), tModel)).trim();
           // 실제로 줄었을 때만 바꾼다. 아니면 처음 것을 그대로 쓴다
           const fixed = retried ? polishOut(retried) : '';
           if (fixed && badness(fixed) < strays.length + words.length) {
@@ -4868,17 +4877,18 @@ function priorityText(body) {
   return parts.filter(p => p.text).map(p => p.text).join('').trim();
 }
 
-async function askPriority(text) {
+async function askPriority(text, model) {
+  model = model || getModel();
   // 표준 경로는 생각 토글이 꺼져 있으면 가장 낮은 단계(thinkCfg)를 보낸다. 여기서도 맞춰 줘야 한다.
   // 안 보내면 모델 기본값으로 돌아서 생각을 하고, 우선 처리인데도 몇 배 느려진다.
   // thinking_level 에 off 는 없다. 그 모델에서 가장 낮은 단계로 (3.8 Flash 는 minimal 이 없어 low).
   const gen = { max_output_tokens: 2048 };
-  if (!thinkingOn()) gen.thinking_level = lowestThinkingLevel();
+  if (!thinkingOn()) gen.thinking_level = lowestThinkingLevel(model);
   const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': getApiKey() },
     // store:false — 주고받은 글을 구글 쪽에 남기지 않는다. 기본값은 저장이다.
-    body: JSON.stringify({ model: getModel(), input: text,
+    body: JSON.stringify({ model, input: text,
                            service_tier: 'priority', store: false,
                            generation_config: gen })
   });
@@ -4899,11 +4909,11 @@ async function askPriority(text) {
   return out;
 }
 
-async function streamGemini(body, onText, timeoutMs) {
+async function streamGemini(body, onText, timeoutMs, model) {
   const text = (!_priorityOff && priorityOn()) ? priorityText(body) : '';
   if (text) {
     try {
-      const out = await withGeminiRetry(() => askPriority(text));
+      const out = await withGeminiRetry(() => askPriority(text, model));
       _usedPriority = true;
       onText(out, out);
       return out;
@@ -4914,10 +4924,10 @@ async function streamGemini(body, onText, timeoutMs) {
       toast('우선 처리를 못 써서 표준으로 돌렸어요');
     }
   }
-  return withGeminiRetry(() => streamGeminiOnce(body, onText, timeoutMs));
+  return withGeminiRetry(() => streamGeminiOnce(body, onText, timeoutMs, model));
 }
 
-async function streamGeminiOnce(body, onText, timeoutMs) {
+async function streamGeminiOnce(body, onText, timeoutMs, model) {
   const controller = new AbortController();
   _activeAbort = controller;            // 취소 버튼이 스트림 도중에도 끊을 수 있게
   let headersIn = false;
@@ -4926,7 +4936,7 @@ async function streamGeminiOnce(body, onText, timeoutMs) {
   let res;
   try {
     res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${getModel()}:streamGenerateContent?alt=sse&key=${getApiKey()}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${model || getModel()}:streamGenerateContent?alt=sse&key=${getApiKey()}`,
       { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body), signal: controller.signal }
     );
