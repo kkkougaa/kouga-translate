@@ -4732,7 +4732,8 @@ async function translate() {
     state.result = result;
     _succeeded = true;
     haptic();
-    saveHistory(text, cleanForCopy(splitComment(result).body), state.srcLang, state.tgtLang);
+    saveHistory(text, cleanForCopy(splitComment(result).body), state.srcLang, state.tgtLang,
+                splitComment(result).comment || '');
     state.originalText = parsed.body;   // 역번역 비교는 요청문을 뺀 본문으로
     const feedbackSystemMsg = `당신은 번역 수정 도우미입니다. 아래는 원문과 번역 결과입니다.
 사용자의 수정 요청을 반드시 정확히 반영하세요.
@@ -5753,7 +5754,7 @@ function renderMetaPills(warnMsg) {
   box.classList.toggle('visible', box.children.length > 0);
 }
 
-function prepareBackTranslation() {
+function prepareBackTranslation(auto = true) {
   state.btText = null;
   $('backTranslationText').textContent = '';
   if ($('btWarn')) { $('btWarn').textContent = ''; $('btWarn').classList.remove('visible'); }
@@ -5761,7 +5762,7 @@ function prepareBackTranslation() {
   closeBackTranslation();
   $('btToggle').classList.toggle('visible', state.srcLang === 'ko');
   // 역번역은 접어두지 않고 번역 직후 바로 가져와 펼친다 (줄을 누르면 다시 접힘)
-  if (state.srcLang === 'ko' && state.result) $('btToggle').click();
+  if (auto && state.srcLang === 'ko' && state.result) $('btToggle').click();
 }
 
 $('btToggle').onclick = async function() {
@@ -6056,17 +6057,22 @@ $('clearBtn').onclick = function() {
 };
 
 // ── 히스토리 ──
-function saveHistory(src, tgt, srcLang, tgtLang) {
+// 기록을 누르면 다시 번역하지 않고 이 결과를 그대로 띄운다. 그래서 글을 자르지 않고
+// (입력은 2000자까지), 언어 코드와 코멘트도 같이 남긴다.
+function saveHistory(src, tgt, srcLang, tgtLang, comment) {
   try {
     const list = JSON.parse(localStorage.getItem('trans_history') || '[]');
     const cfg = LANG_CONFIG[tgtLang] || LANG_CONFIG['ja'];
     const srcName = srcLang === 'ko' ? '한국어' : cfg.label;
     const tgtName = srcLang === 'ko' ? cfg.label : '한국어';
-    list.unshift({
-      src: src.slice(0, 200),
-      tgt: tgt.slice(0, 200),
-      srcName, tgtName, ts: Date.now()
-    });
+    const item = {
+      src: src.slice(0, 2000),
+      tgt: tgt.slice(0, 4000),
+      srcName, tgtName, sl: srcLang, tl: tgtLang, ts: Date.now()
+    };
+    const cmt = (comment || '').trim();
+    if (cmt) item.cmt = cmt.slice(0, 1000);
+    list.unshift(item);
     // 공부 출제 참고·용어집 제안도 여기서 뽑는다. 30개는 금방 돈다.
     if (list.length > 200) {
       // 고정한 건 오래돼도 남긴다
@@ -6092,6 +6098,63 @@ function histDayLabel(ts) {
   if (d.getFullYear() === now.getFullYear()) return (d.getMonth() + 1) + '월';
   return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
 }
+// 예전 기록엔 언어 코드가 없다. 표시 이름(日本語 등)으로 되찾는다.
+function histLangs(h) {
+  if (h.sl && h.tl && LANG_CONFIG[h.tl]) return { src: h.sl, tgt: h.tl };
+  const code = name => Object.keys(LANG_CONFIG).find(k => LANG_CONFIG[k].label === name);
+  if (h.srcName === '한국어') { const t = code(h.tgtName); return t ? { src: 'ko', tgt: t } : null; }
+  const s = code(h.srcName);
+  return s ? { src: s, tgt: s } : null;
+}
+
+// 기록을 누르면 다시 번역하지 않는다. 그때 언어로 돌리고 저장된 결과를 그대로 보여준다.
+// 수정 요청·독음·복사는 바로 이어서 쓸 수 있고, 역번역은 누를 때만 가져온다.
+function openHistoryItem(h) {
+  if (!h) return;
+  if (state.busy) cancelTranslate();
+  if (state.imgData) $('imgRemoveBtn').click();
+  clearResult();
+  const L = histLangs(h);
+  if (L) {
+    state.langLocked = true;   // 고치다가 자동 감지가 언어를 바꾸지 않게
+    state.srcLang = L.src;
+    state.tgtLang = L.tgt;
+    _tonesCache = null;
+  }
+  $('inputText').value = h.src || '';
+  updateCharCount();
+  autoGrowInput();
+  renderInputBackdrop();
+  updateLangUI();
+
+  const tgt = h.tgt || '';
+  if (!tgt) return;
+  const parsed = parseInput(h.src || '');
+  _usedPriority = false;
+  _usedPlamo = false;
+  state.originalText = parsed.body;
+  state.result = tgt;
+  state.conversation = [
+    { role: 'user', parts: [{ text: plamoFeedbackSystem(parsed.body, tgt) }] },
+    { role: 'model', parts: [{ text: '네, 번역 결과를 기억했습니다. 수정 요청을 말씀해주세요.' }] }
+  ];
+  $('resultText').textContent = tgt;
+  $('resultText').className = 'result-area';
+  $('resultText').style.display = 'block';
+  if (h.cmt) {
+    $('commentText').textContent = h.cmt;
+    $('commentBox').classList.add('visible');
+  }
+  $('fbHistory').innerHTML = '';
+  $('feedbackCard').classList.add('visible');
+  renderFbChips();
+  resetRuby();
+  renderMetaPills('');
+  prepareBackTranslation(false);
+  setTranslateIcon('done');
+  updateGrammarBtn();
+}
+
 function renderHistory() {
   const raw = localStorage.getItem('trans_history');
   const list = JSON.parse(raw || '[]');
@@ -6144,7 +6207,7 @@ function renderHistory() {
   el.querySelectorAll('.history-item').forEach(item => {
     item.onclick = () => {
       const h = list[+item.dataset.idx];
-      setInputText(h.src);
+      openHistoryItem(h);
       closeOverlay($('historyOverlay'), 250);
     };
     item.querySelector('.hi-pin').onclick = (e) => {
