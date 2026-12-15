@@ -2196,6 +2196,11 @@ button, input, textarea, a{ font-family:inherit; }
 .bt-toggle{ display:none !important; }
 .act-row .copy-both-btn + .copy-both-btn{ margin-left:6px; }
 .act-row .copy-both-btn.flash{ color:var(--accent); }
+/* 번역만 복사: 제일 자주 쓰니 앞에, 색을 넣어 따로 보이게 */
+.act-row .copy-both-btn{ flex:none; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; }
+.act-row .copy-both-btn.copy-main{ background:var(--accent-bg); color:var(--accent-dark, var(--accent)); }
+.act-row .copy-both-btn.copy-main svg{ display:block; flex:none; }
+.act-row .copy-both-btn.copy-main.flash{ color:var(--accent); }
 /* 코멘트는 조용한 회색 상자로 */
 .comment-box{ background:var(--fill); color:var(--text); }
 .comment-label{ color:var(--text2); }
@@ -2397,8 +2402,8 @@ button, input, textarea, a{ font-family:inherit; }
         <button class="copy-btn act-ib" id="shareBtn" aria-label="공유" title="공유"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
         <button class="copy-btn act-ib" id="reReadBtn" aria-label="한국어로 다시 읽기" title="한국어로 다시 읽기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></button>
         <span class="act-gap"></span>
-        <button class="copy-both-btn" id="copyBothBtn">원문+번역 복사</button>
-        <button class="copy-both-btn" id="copyBtn" aria-label="번역만 복사">복사</button>
+        <button class="copy-both-btn copy-main" id="copyBtn" aria-label="번역만 복사" title="번역 결과만 복사"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.4"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>번역 복사</span></button>
+        <button class="copy-both-btn" id="copyBothBtn" aria-label="원문과 번역 같이 복사" title="원문과 번역 같이 복사">원문+번역</button>
       </div>
     </div>
 
